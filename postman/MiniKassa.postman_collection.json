@@ -1,0 +1,77 @@
+{
+  "info": {
+    "name": "MiniKassa Microservices",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Product Service - Get products",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/products",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["products"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('returns five products', function () {",
+              "    pm.expect(pm.response.json()).to.have.lengthOf(5);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Checkout Service - Calculate total",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productIds\": [1, 2, 1]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8082/checkout",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["checkout"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('total price is 200', function () {",
+              "    pm.expect(pm.response.json().totalPrice).to.eql(200);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    }
+  ]
+}
